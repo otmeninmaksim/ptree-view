@@ -43,6 +43,12 @@ init (1)
 
 The filter keeps the ancestors of matching processes, so you can still see where a match sits in the tree. Depth is counted from each root: roots are depth `0`, their children are depth `1`, and so on. A process can disappear while the command is reading `/proc`; those entries are skipped instead of stopping the whole run.
 
+## Common mistakes
+
+- `--depth 1` still shows each root, plus its direct children.
+- A name filter can include non-matching ancestors in the output.
+- `/proc` may need a different path inside containers.
+
 ## Tests
 
 ```sh
